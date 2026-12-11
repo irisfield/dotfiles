@@ -10,10 +10,35 @@ scrolloff      = 10
 show_symlink   = false         # no "name -> target" in listings
 
 [opener]
-# media in mpv (detached, so it survives quitting yazi); falls back to macOS open
+# video in mpv (detached, so it survives quitting yazi); falls back to macOS open
 play = [
 	{ run = "mpv --really-quiet %s", orphan = true, desc = "mpv", for = "macos" },
 	{ run = "open %s", desc = "Open", for = "macos" },
+]
+# short clips (gif, webm) on repeat
+loop = [
+	{ run = "mpv --really-quiet --loop-file --no-resume-playback %s", orphan = true, desc = "mpv (loop)", for = "macos" },
+]
+# audio inside the terminal, so mpv's keys control playback; q returns to yazi
+listen = [
+	{ run = "mpv --audio-display=no %s", block = true, desc = "mpv (audio)", for = "macos" },
+]
+# documents in zathura when installed, Preview otherwise
+read = [
+	{ run = "if command -v zathura >/dev/null; then zathura %s; else open %s; fi", orphan = true, desc = "zathura or Preview", for = "macos" },
+]
+
+# Ported from the old lf `open` command. Everything not listed here uses
+# yazi's defaults: text, JSON and empty files in $EDITOR, archives extracted,
+# anything else with macOS open (the default app).
+[open]
+prepend_rules = [
+	{ mime = "image/gif", use = [ "loop", "open", "reveal" ] },
+	{ mime = "video/webm", use = [ "loop", "play", "reveal" ] },
+	{ mime = "audio/*", use = [ "listen", "open", "reveal" ] },
+	{ mime = "application/{pdf,postscript,epub+zip}", use = [ "read", "open", "reveal" ] },
+	{ mime = "image/vnd.djvu", use = [ "read", "open", "reveal" ] },
+	{ mime = "application/pgp-encrypted", use = [ "edit", "reveal" ] },
 ]
 
 # Text previews through bat (same theme and look as `bat`), via the piper plugin.
