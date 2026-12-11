@@ -1,0 +1,31 @@
+# shellcheck shell=zsh
+
+alias vi='nvim'
+alias py='python3'
+alias za='zathura'
+alias yt='yt-dlp' # options live in ~/.config/yt-dlp/config
+alias zbarimg='zbarimg -q --raw'
+alias dd='dd status=progress'
+
+(( $+commands[bat] )) && alias cat='bat --paging=never --style=changes'
+
+alias ...='../..'
+alias mv='mv -iv'
+alias rm='rm -iv'
+alias cp='cp -iv'
+alias mkd='mkdir -pv'
+alias less='less --ignore-case --tilde'
+
+alias ls='ls -Fh'
+alias ll='ls -Flh'
+alias la='ls -FlhA'
+alias diff='diff --color=auto'
+alias grep='grep --color=auto'
+
+alias df='df -h'
+alias ka='killall'
+alias mimetype='file -b --mime-type'
+
+# edit the shell config
+alias zr='$EDITOR $ZSH_CONFIG/zshrc'
+alias ze='$EDITOR $ZSH_CONFIG/zshenv'

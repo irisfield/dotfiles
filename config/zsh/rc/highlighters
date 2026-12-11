@@ -1,4 +1,4 @@
-#!/usr/bin/zsh
+# shellcheck shell=zsh
 # See the 'Character Highlighting' section of zshzle(1).
 
 # declare the array to tweak

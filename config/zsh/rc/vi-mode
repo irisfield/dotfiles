@@ -1,0 +1,49 @@
+# shellcheck shell=zsh
+# See the 'zle builtins' section of zshzle(1).
+
+bindkey -v # enable vi-mode
+export KEYTIMEOUT=1 # speed up switching between vi modes
+bindkey -v '^?' backward-delete-char # allow deleting past the insert point
+
+# edit the current line in $EDITOR with ctrl-e
+autoload -Uz edit-command-line; zle -N edit-command-line
+bindkey '^e' edit-command-line
+
+# navigate the tab completion menu using vi keys
+bindkey -M menuselect 'h' vi-backward-char
+bindkey -M menuselect 'k' vi-up-line-or-history
+bindkey -M menuselect 'l' vi-forward-char
+bindkey -M menuselect 'j' vi-down-line-or-history
+
+# steady block cursor in command mode, steady bar in insert mode
+# (Ghostty's own cursor handling is off: shell-integration-features = no-cursor)
+function zle-keymap-select() {
+  case $KEYMAP in
+    vicmd|visual) printf '\e[2 q' ;;
+    *) printf '\e[6 q' ;;
+  esac
+}
+zle -N zle-keymap-select
+
+function zle-line-init() {
+  zle -K viins
+  printf '\e[6 q'
+}
+zle -N zle-line-init
+
+# hand programs the terminal's default cursor (Ghostty: cursor-style)
+_cursor_reset() { printf '\e[0 q'; }
+preexec_functions+=(_cursor_reset)
+
+# yank/delete/put use the macOS clipboard (pbcopy/pbpaste)
+() {
+  local widget
+  for widget in vi-yank vi-yank-eol vi-delete vi-backward-kill-word vi-change-whole-line; do
+    eval "_clip_$widget() { zle .$widget; print -rn -- \$CUTBUFFER | pbcopy }"
+    zle -N $widget _clip_$widget
+  done
+  for widget in vi-put-before vi-put-after; do
+    eval "_clip_$widget() { CUTBUFFER=\$(pbpaste); zle .$widget }"
+    zle -N $widget _clip_$widget
+  done
+}

@@ -1,69 +1,98 @@
-#!/usr/bin/zsh
-
-# This file is intended to set options and other configurations for the z shell.
+# Interactive shells only (sourced from zshenv).
 # References:
 # (https://grml.org/zsh/zsh-lovers.html)
 # (https://thevaluable.dev/zsh-completion-guide-examples)
-# (https://github.com/ChristianChiarulli/Machfiles/tree/master/zsh/.config/zsh)
 
-# preferred options [see zshoptions(1)]
+### OPTIONS ### [see zshoptions(1)]
+
 setopt AUTO_CD NOMATCH EXTENDED_GLOB INTERACTIVE_COMMENTS
-setopt INC_APPEND_HISTORY HIST_SAVE_NO_DUPS
-unsetopt BEEP
-
-stty stop undef # disable freezing the terminal with ctrl-s
+unsetopt BEEP FLOW_CONTROL # FLOW_CONTROL off: ctrl-s no longer freezes the terminal
+setopt COMBINING_CHARS # display UTF-8 combining characters correctly
 zle_highlight=('paste:none') # disable paste highlight
+disable log # do not shadow /usr/bin/log
 
-# initialize
+### HISTORY ###
+
+HISTFILE="$XDG_STATE_HOME/zsh/history"
+HISTSIZE=50000 # events kept in memory
+SAVEHIST=50000 # events kept in $HISTFILE
+[[ -d ${HISTFILE:h} ]] || mkdir -p "${HISTFILE:h}"
+setopt SHARE_HISTORY       # write immediately and share across open shells
+setopt EXTENDED_HISTORY    # store timestamps
+setopt HIST_IGNORE_ALL_DUPS HIST_SAVE_NO_DUPS HIST_REDUCE_BLANKS
+setopt HIST_IGNORE_SPACE   # a leading space keeps a command out of history
+
+### COMPLETION ### [see zshcompsys(1)]
+
 autoload -Uz compinit
-autoload -U up-line-or-beginning-search; zle -N up-line-or-beginning-search
-autoload -U down-line-or-beginning-search; zle -N down-line-or-beginning-search
-
 zmodload zsh/complist
 _comp_options+=(globdots) # include hidden files
 
-# zsh system completion styles [see zshcompsys(1)]
 zstyle ':completion:*' menu select
 zstyle ':completion:*' completer _complete _match _approximate
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}' # case-insensitive
 zstyle ':completion:*:approximate:*' max-errors 1 numeric # approximate up to 1 error
 zstyle ':completion:*' use-cache on # speed up some command completions
-zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/cache"
-zstyle ':completion:*:functions' ignored-patterns '_*' # ignore for unavailable commands
-zstyle ':completion:*:default' list-colors "${(s.:.)LS_COLORS}" # uses LS_COLORS for menu
+zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/compcache"
+zstyle ':completion:*:functions' ignored-patterns '_*' # ignore completion helpers
+zstyle ':completion:*:default' list-colors '' # default colors in the menu
 zstyle ':completion:*:*:*:*:descriptions' format '%F{033}✽ %d ✽%f'
 zstyle ':completion:*:warnings' format ' %F{162}✻ no matches found ✻%f'
-zstyle ':completion:*' group-name '' # group completions their group name
-zstyle ':completion:*:*:-command-:*:*' \
-  group-order alias builtins functions commands  # order for display of the groups defined
-zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' \
-  'l:|=* r:|=*'  # case insensitive and partial substring match completion
-zstyle ':completion:*' squeeze-slashes true # expand wild cards between slashes
 zstyle ':completion:*:messages' format ' %F{purple} -- %d --%f'
+zstyle ':completion:*' group-name '' # group completions by their group name
+zstyle ':completion:*:*:-command-:*:*' group-order alias builtins functions commands
+zstyle ':completion:*' squeeze-slashes true
 
-compinit -d "$XDG_DATA_HOME/zsh/zcompdump" # speed up the running of compinit
+[[ -d $XDG_CACHE_HOME/zsh ]] || mkdir -p "$XDG_CACHE_HOME/zsh"
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
 
-# source my configuration files
-[ -d "$HOME/.config/zsh/config" ] &&
-  for c in "$HOME"/.config/zsh/config/*; do [ -f "$c" ] && source "$c"; done && unset c
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search   # up arrow: search history by prefix
+bindkey '^[[B' down-line-or-beginning-search # down arrow
+[[ -n $terminfo[khome] ]] && bindkey "$terminfo[khome]" beginning-of-line
+[[ -n $terminfo[kend] ]] && bindkey "$terminfo[kend]" end-of-line
+[[ -n $terminfo[kdch1] ]] && bindkey "$terminfo[kdch1]" delete-char
+
+### CONFIG SNIPPETS ### (aliases, highlighters, prompt, vi-mode)
+
+for c in "$ZSH_CONFIG"/rc/*(N.); do source "$c"; done; unset c
+
+### TOOLS ###
+
+# fzf key bindings and completion (ctrl-t, ctrl-r, alt-c)
+(( $+commands[fzf] )) && source <(fzf --zsh)
+
+# yazi, typed as `lf` (or ctrl-o): cd into its last directory on quit
+lf() {
+  local tmp cwd
+  tmp=$(mktemp -t yazi-cwd)
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [[ -n $cwd && $cwd != $PWD ]] && builtin cd -- "$cwd"
+  command rm -f -- "$tmp" # command: skip the rm -iv alias
+}
+(( $+commands[yazi] )) && bindkey -s '^o' '^ulf\n' # '^u' clears the current line first
 
 ### PLUGINS ###
+# Cloned on first run into $XDG_DATA_HOME/zsh/plugins. Update with `zsh-plugins-update`.
+# syntax-highlighting must stay last: it wraps every widget defined before it.
 
-plugins=(
-  'zsh-users/zsh-autosuggestions'
-  'zsh-users/zsh-syntax-highlighting'
-  # 'zdharma-continuum/fast-syntax-highlighting'
-)
-
-# autosuggestion (https://github.com/zsh-users/zsh-autosuggestions)
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#818384'
 
-# plugins must be sourced last
-pdir="$HOME/.local/share/zsh/plugins"
-for p in "$plugins[@]"; do
-  pname=${p##*/} && [ ! -d "$pdir/$pname" ] && mkdir -p "$pdir" &&
-    git -C "$pdir" clone --depth 1 --no-tags "https://github.com/$p.git"
-  [ -f "$pdir/$pname/$pname.plugin.zsh" ] && source "$pdir/$pname/$pname.plugin.zsh"
-done && unset p pdir pname plugins
+() {
+  local pdir="$XDG_DATA_HOME/zsh/plugins" p name
+  for p in zsh-users/zsh-autosuggestions zsh-users/zsh-syntax-highlighting; do
+    name=${p:t}
+    [[ -d $pdir/$name ]] || git clone --quiet --depth 1 "https://github.com/$p.git" "$pdir/$name"
+    [[ -f $pdir/$name/$name.plugin.zsh ]] && source "$pdir/$name/$name.plugin.zsh"
+  done
+}
 
-# For more plugins: https://github.com/unixorn/awesome-zsh-plugins
-# More completions https://github.com/zsh-users/zsh-completions
+zsh-plugins-update() {
+  local d
+  for d in "$XDG_DATA_HOME"/zsh/plugins/*(/); do
+    print -P "%F{63}${d:t}%f"; git -C "$d" pull --ff-only --quiet
+  done
+}
