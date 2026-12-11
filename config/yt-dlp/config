@@ -1,0 +1,22 @@
+# yt-dlp options (https://github.com/yt-dlp/yt-dlp#configuration)
+
+# metadata, chapters and thumbnail embedded in the file
+--embed-metadata
+--embed-chapters
+--embed-thumbnail
+
+# subtitles: write and embed, preferring Japanese then English
+--write-subs
+--embed-subs
+--sub-format 'best'
+--sub-langs 'ja,jp,jpn,en,eng'
+
+# best quality up to 1440p, merged into mkv
+--format 'bestvideo[height<=1440]+bestaudio/best'
+--merge-output-format 'mkv'
+
+# ~/Movies/<uploader> [channel id]/<title> [id].<ext>
+--output '~/Movies/%(uploader)s [%(channel_id)s]/%(title)s [%(id)s].%(ext)s'
+
+# keep going if one video in a playlist fails
+--ignore-errors
