@@ -1,5 +1,17 @@
 [user]
   name = irisfield
-  email =
-[credential]
-  helper = store
+  email = 101373246+irisfield@users.noreply.github.com # GitHub noreply
+[init]
+  defaultBranch = main
+[push]
+  autoSetupRemote = true
+[fetch]
+  prune = true
+[diff]
+  algorithm = histogram
+[merge]
+  conflictStyle = zdiff3
+# Push to GitHub over SSH (keys served by the Bitwarden SSH agent, see ~/.ssh/config).
+# Fetches stay on anonymous https so plugin managers do not trigger an SSH prompt each.
+[url "git@github.com:"]
+  pushInsteadOf = https://github.com/
