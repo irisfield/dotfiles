@@ -10,3 +10,13 @@
 #--map-syntax "*.ino:C++"
 
 # vim: ft=conf
+
+# file types bat cannot tell from the name (also used by yazi previews)
+--map-syntax="*.conf:INI"
+--map-syntax="**/htop/htoprc:INI"
+--map-syntax="**/ghostty/config:INI"
+--map-syntax="**/git/config:Git Config"
+--map-syntax="**/git/ignore:Git Ignore"
+--map-syntax="**/zsh/rc/*:Bourne Again Shell (bash)"
+--map-syntax="**/yt-dlp/config:Bourne Again Shell (bash)"
+--map-syntax="**/zathura/zathurarc:Bourne Again Shell (bash)"
