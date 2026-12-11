@@ -1,0 +1,45 @@
+# Ghostty configuration. All options: ghostty +show-config --default --docs
+
+# --- Theme & Colors ---
+# Run `ghostty +list-themes` in terminal to preview 300+ built-in themes
+theme = After Hours
+
+# --- Typography ---
+# Uses Ghostty's bundled JetBrains Mono (supports Nerd Font glyphs out of the box)
+font-family = JetBrains Mono
+font-size = 14
+font-thicken = true
+
+# --- Window & macOS Appearance ---
+window-padding-x = 12
+window-padding-y = 10
+window-padding-balance = true
+window-save-state = always
+macos-titlebar-style = tabs
+macos-option-as-alt = true
+
+# Subtle frosted glass background (set opacity = 1.0 if you prefer solid)
+background-opacity = 0.94
+background-blur-radius = 20
+
+# --- Cursor & Mouse ---
+cursor-style = bar
+cursor-style-blink = false
+mouse-hide-while-typing = true
+copy-on-select = clipboard
+
+# --- Shell Integration ---
+# ssh-env/ssh-terminfo: make xterm-ghostty work on remote servers
+# no-cursor: zsh vi-mode sets the cursor shape itself (config/zsh/rc/vi-mode)
+shell-integration-features = no-cursor,ssh-env,ssh-terminfo,sudo
+
+# --- Quality-of-Life Keybindings ---
+# Quick split panes & navigation (matching iTerm2 / standard macOS conventions)
+keybind = cmd+d=new_split:right
+keybind = cmd+shift+d=new_split:down
+keybind = cmd+alt+left=goto_split:left
+keybind = cmd+alt+right=goto_split:right
+keybind = cmd+alt+up=goto_split:up
+keybind = cmd+alt+down=goto_split:down
+keybind = cmd+shift+enter=toggle_split_zoom
+
