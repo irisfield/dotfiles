@@ -1,0 +1,37 @@
+local group = vim.api.nvim_create_augroup("user", { clear = true })
+local autocmd = vim.api.nvim_create_autocmd
+
+autocmd("TextYankPost", {
+  group = group,
+  desc = "Highlight yanked text",
+  callback = function() vim.hl.on_yank({ higroup = "Visual", timeout = 180 }) end,
+})
+
+autocmd("BufWritePre", {
+  group = group,
+  desc = "Strip trailing whitespace and trailing blank lines",
+  callback = function(args)
+    if vim.tbl_contains({ "markdown", "diff" }, vim.bo[args.buf].filetype) then return end
+    local view = vim.fn.winsaveview()
+    vim.cmd([[keepjumps keeppatterns silent! %s/\s\+$//e]])
+    vim.cmd([[keepjumps keeppatterns silent! %s/\n\+\%$//e]])
+    vim.fn.winrestview(view)
+  end,
+})
+
+autocmd("BufReadPost", {
+  group = group,
+  desc = "Return to the last cursor position",
+  callback = function(args)
+    local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
+    if mark[1] > 0 and mark[1] <= vim.api.nvim_buf_line_count(args.buf) then
+      pcall(vim.api.nvim_win_set_cursor, 0, mark)
+    end
+  end,
+})
+
+autocmd("VimResized", {
+  group = group,
+  desc = "Equalize splits when the terminal resizes",
+  command = "tabdo wincmd =",
+})
