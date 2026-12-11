@@ -18,6 +18,15 @@ image_filter  = "lanczos3"   # sharpest downscaling (default: triangle)
 image_quality = 85           # 50-90 (default: 75)
 
 [opener]
+# Openers that only hand a file to another app are orphan: yazi does not track
+# them as tasks, so a failed open (e.g. no app for the file type) does not stay
+# behind as "1 left" or trigger the unfinished-tasks prompt on quit.
+open = [
+	{ run = "open %s", orphan = true, desc = "Open", for = "macos" },
+]
+reveal = [
+	{ run = "open -R %s1", orphan = true, desc = "Reveal in Finder", for = "macos" },
+]
 # video in mpv (detached, so it survives quitting yazi); falls back to macOS open
 play = [
 	{ run = "mpv --really-quiet %s", orphan = true, desc = "mpv", for = "macos" },
