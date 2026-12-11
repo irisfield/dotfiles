@@ -9,6 +9,10 @@
 #      printf '%s\n' '# zsh config: ~/.config/zsh/{zshenv,zprofile,zshrc}' \
 #        '[[ -r $HOME/.config/zsh/zshenv ]] && source "$HOME/.config/zsh/zshenv"' | sudo tee /etc/zshenv
 #   3. brew bundle (this file)
+#   4. Bitwarden SSH agent socket in ~/.ssh: turn off "Start automatically on login"
+#      in Bitwarden, then
+#      cp ~/dotfiles/launchd/local.bitwarden-ssh-agent.plist ~/Library/LaunchAgents/
+#      launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.bitwarden-ssh-agent.plist
 
 # shell
 brew "bat"             # cat alias, MANPAGER
@@ -33,7 +37,7 @@ brew "syncthing"       # keeps linaria in sync
 # apps
 # cask "qbittorrent"
 cask "ghostty"
-cask "bitwarden"         # passwords and SSH agent
+cask "bitwarden"         # passwords and SSH agent (see launchd/)
 cask "claude-code"
 cask "firefox"
 

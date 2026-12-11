@@ -1,0 +1,8 @@
+#!/bin/sh
+# Started at login by ~/Library/LaunchAgents/local.bitwarden-ssh-agent.plist.
+# Tells launchd where Bitwarden's SSH agent socket lives (so Bitwarden and every
+# app launched afterwards sees it), then starts Bitwarden in the background.
+sock="$HOME/.ssh/bitwarden-agent.sock"
+/bin/launchctl setenv BITWARDEN_SSH_AUTH_SOCK "$sock"
+/bin/launchctl setenv SSH_AUTH_SOCK "$sock"
+exec /usr/bin/open -g -a Bitwarden

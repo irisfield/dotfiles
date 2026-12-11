@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  At login, runs bitwarden-ssh-agent (next to this file in the dotfiles repo):
+  sets the SSH agent socket path in launchd, then starts Bitwarden.
+  Remove Bitwarden from System Settings > General > Login Items so it cannot start
+  before the variable is set. Install by copying (not symlinking) to
+  ~/Library/LaunchAgents/.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.bitwarden-ssh-agent</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/irisfield/dotfiles/launchd/bitwarden-ssh-agent</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+</dict>
+</plist>

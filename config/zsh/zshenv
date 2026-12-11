@@ -25,6 +25,14 @@ export VISUAL='nvim'
 export PAGER='less'
 command -v bat >/dev/null 2>&1 && export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 
+# Bitwarden SSH agent socket, moved out of $HOME (default ~/.bitwarden-ssh-agent.sock).
+# Bitwarden itself reads BITWARDEN_SSH_AUTH_SOCK from launchd, set by
+# ~/Library/LaunchAgents/local.bitwarden-ssh-agent.plist; this copy is for shells.
+# SSH_AUTH_SOCK is what ssh-add and git commit signing use; only point it at the
+# socket once Bitwarden is actually listening there.
+export BITWARDEN_SSH_AUTH_SOCK="$HOME/.ssh/bitwarden-agent.sock"
+[[ -S $BITWARDEN_SSH_AUTH_SOCK ]] && export SSH_AUTH_SOCK="$BITWARDEN_SSH_AUTH_SOCK"
+
 # Homebrew: no usage analytics, no setup hints after installs
 export HOMEBREW_NO_ANALYTICS=1
 export HOMEBREW_NO_ENV_HINTS=1
