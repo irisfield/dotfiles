@@ -1,6 +1,5 @@
 --wrap=never
 --theme="TwoDark"
---force-colorization
 --italic-text=always
 
 # styles: bat --help
