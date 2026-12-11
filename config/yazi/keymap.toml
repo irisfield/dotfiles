@@ -1,0 +1,42 @@
+# lf-style keys layered over yazi's defaults (`~` shows every binding).
+# Differences that remain: `o` opens files (l only enters directories), `.` also toggles hidden.
+
+[[mgr.prepend_keymap]]
+on   = "d"
+run  = "yank --cut"
+desc = "Cut (lf: d)"
+
+[[mgr.prepend_keymap]]
+on   = "D"
+run  = "remove"
+desc = "Move to Trash"
+
+[[mgr.prepend_keymap]]
+on   = "E"
+run  = "shell -- ya pub extract --list %s"
+desc = "Extract archive here"
+
+[[mgr.prepend_keymap]]
+on   = "R"
+run  = "shell -- open -R %h"
+desc = "Reveal in Finder"
+
+[[mgr.prepend_keymap]]
+on   = "M"
+run  = "create --dir"
+desc = "Make directory"
+
+[[mgr.prepend_keymap]]
+on   = "<C-s>"
+run  = "hidden toggle"
+desc = "Toggle hidden files"
+
+[[mgr.prepend_keymap]]
+on   = "<Enter>"
+run  = "shell --block --interactive"
+desc = "Run a shell command (lf: shell)"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "l" ]
+run  = "cd ~/linaria"
+desc = "Go to ~/linaria"

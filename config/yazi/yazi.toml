@@ -1,0 +1,27 @@
+# yazi configuration, tuned to feel like lf. Defaults: `yazi --help`, or
+# https://github.com/sxyazi/yazi/tree/main/yazi-config/preset
+
+[mgr]
+ratio          = [ 1, 2, 3 ]   # same pane split as lf
+sort_by        = "natural"
+sort_dir_first = true
+linemode       = "size"        # sizes beside entries (lf: info size)
+scrolloff      = 10
+show_symlink   = false         # no "name -> target" in listings
+
+[opener]
+# media in mpv (detached, so it survives quitting yazi); falls back to macOS open
+play = [
+	{ run = "mpv --really-quiet %s", orphan = true, desc = "mpv", for = "macos" },
+	{ run = "open %s", desc = "Open", for = "macos" },
+]
+
+# Text previews through bat (same theme and look as `bat`), via the piper plugin.
+# Install the plugin once: ya pkg add yazi-rs/plugins:piper
+[[plugin.prepend_previewers]]
+mime = "text/*"
+run  = 'piper -- bat --style=plain --color=always --paging=never --terminal-width="$w" "$1"'
+
+[[plugin.prepend_previewers]]
+mime = "application/{json,ndjson,javascript}"
+run  = 'piper -- bat --style=plain --color=always --paging=never --terminal-width="$w" "$1"'
