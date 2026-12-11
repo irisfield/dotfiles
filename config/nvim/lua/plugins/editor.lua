@@ -40,4 +40,17 @@ return {
     event = "InsertEnter",
     opts = {},
   },
+  {
+    -- Edit a directory as a buffer: rename, move, create and delete files by
+    -- editing lines, then :w (asks for confirmation). Opened by `vv` and <leader>e.
+    "stevearc/oil.nvim",
+    lazy = false, -- also opens for `nvim <dir>`, so it must load at startup
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    keys = {
+      { "<leader>e", "<Cmd>Oil<CR>", desc = "Edit the directory of the current file" },
+    },
+    opts = {
+      view_options = { show_hidden = true },
+    },
+  },
 }

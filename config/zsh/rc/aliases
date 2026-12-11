@@ -1,6 +1,7 @@
 # shellcheck shell=zsh
 
 alias vi='nvim'
+alias vv='nvim -c Oil' # bulk rename, move and delete in the current directory
 alias py='python3'
 alias za='zathura'
 alias yt='yt-dlp' # options live in ~/.config/yt-dlp/config
