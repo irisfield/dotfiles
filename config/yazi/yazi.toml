@@ -9,6 +9,14 @@ linemode       = "size"        # sizes beside entries (lf: info size)
 scrolloff      = 10
 show_symlink   = false         # no "name -> target" in listings
 
+[preview]
+# The default 600x900 is small on a Retina screen (3456x2234): the preview pane
+# is half the window, so up to ~1700 px wide. Previews stay within the pane.
+max_width     = 2000
+max_height    = 2000
+image_filter  = "lanczos3"   # sharpest downscaling (default: triangle)
+image_quality = 85           # 50-90 (default: 75)
+
 [opener]
 # video in mpv (detached, so it survives quitting yazi); falls back to macOS open
 play = [
