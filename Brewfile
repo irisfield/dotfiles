@@ -21,7 +21,7 @@ brew "ffmpeg"          # yt-dlp merging and embedding
 # system
 brew "htop"
 brew "syncthing"
-brew "xray"            # SOCKS on 127.0.0.1:10808 for the liatris-reality Firefox profile (config/firefox)
+brew "xray"            # SOCKS on 127.0.0.1:10808 for the liatris-reality Firefox profile (firefox/)
 
 # apps
 # cask "qbittorrent"

@@ -8,7 +8,7 @@
 //      menu does not show.)
 //   2. Find its folder: about:profiles in that window, "Root Directory" (the
 //      folder is named "<random>.Profile N", not after the profile), then
-//      ln -s ~/dotfiles/config/firefox/liatris-reality/user.js "<that folder>/user.js"
+//      ln -s ~/dotfiles/firefox/liatris-reality/user.js "<that folder>/user.js"
 //   3. Restart that profile. Open it from the profile menu.
 //   4. Xray client config: run ansible-playbook xray-client.yml on liatris, copy
 //      the JSON it prints, then on the Mac:

@@ -6,6 +6,7 @@ macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.confi
 |---|---|
 | `config/` | One folder per program, each symlinked to `~/.config/<name>` |
 | `launchd/` | Login items: a script and the plist that runs it at login |
+| `firefox/` | Firefox profile settings (`user.js`), linked into a Firefox profile folder |
 | `macos-defaults` | One-time macOS settings |
 | `Brewfile` | Every package the configs expect |
 
@@ -66,3 +67,6 @@ macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.confi
    ```sh
    ~/dotfiles/macos-defaults
    ```
+
+9. Optional: the liatris-reality Firefox profile. Setup steps are at the top of
+   `firefox/liatris-reality/user.js`.
