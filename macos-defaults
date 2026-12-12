@@ -1,0 +1,7 @@
+#!/bin/sh
+# macOS settings that persist on their own (stored in ~/Library/Preferences).
+# Run once per machine; apps pick changes up after they are restarted.
+
+# Holding a key repeats it instead of showing the accented-character popup
+# (needed for holding hjkl in nvim and or file manager).
+defaults write -g ApplePressAndHoldEnabled -bool false
