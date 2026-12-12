@@ -23,7 +23,9 @@ user_pref("network.proxy.type", 1);
 user_pref("network.proxy.socks", "127.0.0.1");
 user_pref("network.proxy.socks_port", 10808);
 user_pref("network.proxy.socks_version", 5);
-user_pref("network.proxy.no_proxies_on", "");
+// Except add-ons: addons.mozilla.org refuses datacenter IPs like liatris's
+// (406/409), which would break installing and updating extensions.
+user_pref("network.proxy.no_proxies_on", "addons.mozilla.org, .addons.mozilla.org");
 
 // Resolve names at liatris, not through the local network's DNS
 user_pref("network.proxy.socks_remote_dns", true);
