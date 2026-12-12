@@ -14,7 +14,9 @@ font-thicken = true
 window-padding-x = 12
 window-padding-y = 10
 window-padding-balance = true
-window-save-state = always
+# no session restore: Ghostty runs all session (launchd/ghostty-background), so
+# restoring only reopened old windows at login
+window-save-state = never
 macos-titlebar-style = tabs
 macos-option-as-alt = true
 
