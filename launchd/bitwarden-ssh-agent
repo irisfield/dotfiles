@@ -1,8 +1,10 @@
 #!/bin/sh
 # Started at login by ~/Library/LaunchAgents/local.bitwarden-ssh-agent.plist.
 # Tells launchd where Bitwarden's SSH agent socket lives (so Bitwarden and every
-# app launched afterwards sees it), then starts Bitwarden in the background.
+# app launched afterwards sees it), then starts Bitwarden without a window.
+# --autostart is the flag Bitwarden's own "open at login" uses: it skips
+# showing the main window, so Bitwarden starts in the menu bar.
 sock="$HOME/.ssh/bitwarden-agent.sock"
 /bin/launchctl setenv BITWARDEN_SSH_AUTH_SOCK "$sock"
 /bin/launchctl setenv SSH_AUTH_SOCK "$sock"
-exec /usr/bin/open -g -a Bitwarden
+exec /usr/bin/open -g -a Bitwarden --args --autostart
