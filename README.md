@@ -7,6 +7,7 @@ macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.confi
 | `config/` | One folder per program, each symlinked to `~/.config/<name>` |
 | `launchd/` | Login items: a script and the plist that runs it at login |
 | `firefox/` | Firefox profile settings (`user.js`), linked into a Firefox profile folder |
+| `ssh/` | Scripts that `~/.ssh/config` runs |
 | `macos-defaults` | One-time macOS settings |
 | `Brewfile` | Every package the configs expect |
 
@@ -51,14 +52,14 @@ macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.confi
 
    The plists contain `/Users/irisfield`: launchd does not expand `~` or `$HOME`.
 
-6. Point ssh at the Bitwarden agent in `~/.ssh/config`, and hide Bitwarden again
-   once a key request is approved:
+6. Point ssh at the Bitwarden agent in `~/.ssh/config`, and close Bitwarden's
+   window again once a key request is approved (`ssh/close-bitwarden`):
 
    ```sshconfig
    Host *
      IdentityAgent ~/.ssh/bitwarden-agent.sock
      PermitLocalCommand yes
-     LocalCommand osascript -e 'tell application "System Events" to set visible of process "Bitwarden" to false' >/dev/null 2>&1 &
+     LocalCommand ~/dotfiles/ssh/close-bitwarden >/dev/null 2>&1 &
    ```
 
 7. Allow Ghostty in System Settings > Privacy & Security > Accessibility, for

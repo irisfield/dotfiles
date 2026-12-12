@@ -1,0 +1,9 @@
+#!/bin/sh
+# Run by ssh after each successful connection (LocalCommand in ~/.ssh/config).
+# Closes Bitwarden's window, like Cmd+W, so it goes back to the menu bar after a
+# key approval.
+exec osascript \
+  -e 'tell application "System Events"' -e 'tell process "Bitwarden"' \
+  -e 'repeat with w in windows' \
+  -e 'click (first button of w whose subrole is "AXCloseButton")' \
+  -e 'end repeat' -e 'end tell' -e 'end tell' >/dev/null 2>&1
