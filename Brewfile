@@ -27,6 +27,7 @@ brew "xray"            # SOCKS on 127.0.0.1:10808 for the liatris-reality Firefo
 # apps
 # cask "qbittorrent"
 cask "ghostty"
+cask "swiftbar"         # menu bar Mac care plugin (swiftbar/)
 cask "bitwarden"         # passwords and SSH agent (see launchd/)
 cask "claude-code"
 cask "firefox"

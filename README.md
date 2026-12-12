@@ -8,6 +8,7 @@ macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.confi
 | `launchd/` | Login items: a script and the plist that runs it at login |
 | `firefox/` | Firefox profile settings (`user.js`), linked into a Firefox profile folder |
 | `ssh/` | Scripts that `~/.ssh/config` runs |
+| `swiftbar/` | Menu bar plugin: battery temperature, with warnings about what wears the battery and SSD |
 | `macos-defaults` | One-time macOS settings |
 | `Brewfile` | Every package the configs expect |
 
@@ -65,11 +66,15 @@ macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.confi
 7. Allow Ghostty in System Settings > Privacy & Security > Accessibility, for
    its global Cmd+Enter.
 
-8. Apply the macOS settings, then restart open apps:
+8. Open SwiftBar and choose `~/dotfiles/swiftbar` as its plugin folder. In its
+   settings, turn on launch at login. In System Settings > Battery, set the
+   charge limit to 80% (the (i) next to Charging).
+
+9. Apply the macOS settings, then restart open apps:
 
    ```sh
    ~/dotfiles/macos-defaults
    ```
 
-9. Optional: the liatris-reality Firefox profile. Setup steps are at the top of
+10. Optional: the liatris-reality Firefox profile. Setup steps are at the top of
    `firefox/liatris-reality/user.js`.
