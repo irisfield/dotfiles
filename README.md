@@ -24,11 +24,10 @@ macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.confi
    brew bundle --file ~/dotfiles/Brewfile
    ```
 
-3. Symlink the configs (qBittorrent expects a capitalized folder name):
+3. Symlink the configs:
 
    ```sh
    for d in ~/dotfiles/config/*; do ln -s "$d" ~/.config/"${d##*/}"; done
-   mv ~/.config/qbittorrent ~/.config/qBittorrent
    ```
 
 4. Load zsh from `~/.config/zsh`. This is the only shell file outside this repo:
