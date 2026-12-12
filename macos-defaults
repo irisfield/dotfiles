@@ -6,7 +6,8 @@
 # (needed for holding hjkl in nvim and or file manager).
 defaults write -g ApplePressAndHoldEnabled -bool false
 
-# Key repeat: 375 ms before a held key starts repeating, then a repeat every
-# 75 ms (both in units of 15 ms). Takes effect after logging out and back in.
-defaults write -g InitialKeyRepeat -int 25
-defaults write -g KeyRepeat -int 5
+# Key repeat, in units of 15 ms: repeat starts 210 ms into a held key, then
+# repeats every 30 ms (about 33 per second). Takes effect after logging out
+# and back in.
+defaults write -g InitialKeyRepeat -int 14
+defaults write -g KeyRepeat -int 2
