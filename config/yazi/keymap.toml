@@ -29,7 +29,7 @@ desc = "Make directory"
 [[mgr.prepend_keymap]]
 on   = "<C-s>"
 run  = "hidden toggle"
-desc = "Toggle hidden files"
+desc = "Toggle hidden files (shown by default)"
 
 [[mgr.prepend_keymap]]
 on   = "<Enter>"

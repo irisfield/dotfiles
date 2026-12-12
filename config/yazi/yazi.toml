@@ -8,6 +8,7 @@ sort_dir_first = true
 linemode       = "size"        # sizes beside entries (lf: info size)
 scrolloff      = 10
 show_symlink   = false         # no "name -> target" in listings
+show_hidden    = true          # dotfiles visible by default; ctrl-s hides them
 
 [preview]
 # The default 600x900 is small on a Retina screen (3456x2234): the preview pane
