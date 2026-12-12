@@ -6,6 +6,7 @@
 brew "bat"             # cat alias, MANPAGER
 brew "fzf"             # ctrl-t / ctrl-r / alt-c in zsh
 brew "yazi"            # file manager, `lf` or ctrl-o in zsh
+brew "fd"              # yazi name search (s)
 
 # editor
 brew "neovim"
