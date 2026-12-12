@@ -35,6 +35,10 @@ shell-integration-features = no-cursor,ssh-env,ssh-terminfo,sudo
 
 # --- Quality-of-Life Keybindings ---
 # Quick split panes & navigation (matching iTerm2 / standard macOS conventions)
+# global: works in every app while Ghostty runs (started windowless at login by
+# launchd/ghostty-background). Replaces Ghostty's default cmd+enter fullscreen;
+# fullscreen stays on cmd+ctrl+f. Needs Accessibility permission once.
+keybind = global:cmd+enter=new_window
 keybind = cmd+d=new_split:right
 keybind = cmd+shift+d=new_split:down
 keybind = cmd+alt+left=goto_split:left

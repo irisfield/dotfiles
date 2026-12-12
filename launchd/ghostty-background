@@ -1,0 +1,6 @@
+#!/bin/sh
+# Started at login by ~/Library/LaunchAgents/local.ghostty-background.plist.
+# Starts Ghostty without a window so its global Cmd+Enter keybind (new window)
+# works from login on. The flag only applies to this launch; opening Ghostty
+# yourself still opens a window.
+exec /usr/bin/open -g -a Ghostty --args --initial-window=false
