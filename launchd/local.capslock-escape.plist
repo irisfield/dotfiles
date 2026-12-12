@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  At login, runs capslock-escape (next to this file in the dotfiles repo).
+  Install by copying (not symlinking) to ~/Library/LaunchAgents/.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.capslock-escape</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/irisfield/dotfiles/launchd/capslock-escape</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+</dict>
+</plist>

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Started at login by ~/Library/LaunchAgents/local.capslock-escape.plist.
+# Remaps Caps Lock (HID usage 0x39) to Escape (0x29) for all keyboards.
+# hidutil mappings reset on reboot, hence a login item.
+exec /usr/bin/hidutil property --set \
+  '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x700000029}]}'
