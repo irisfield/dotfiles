@@ -50,3 +50,8 @@ desc = "Enter the directory, or open the file (lf: l)"
 on   = "<Right>"
 run  = "plugin smart-enter"
 desc = "Enter the directory, or open the file (lf: right)"
+
+[[mgr.prepend_keymap]]
+on   = "X"
+run  = "remove --permanently"
+desc = "Delete permanently (D moves to Trash)"
