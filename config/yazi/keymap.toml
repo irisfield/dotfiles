@@ -55,3 +55,9 @@ desc = "Enter the directory, or open the file (lf: right)"
 on   = "X"
 run  = "remove --permanently"
 desc = "Delete permanently (D moves to Trash)"
+
+# Shift+P (paste --force) overwrites existing files without asking. Disabled:
+# p pastes safely, renaming clashes to name_1.
+[[mgr.prepend_keymap]]
+on  = "P"
+run = "noop"
