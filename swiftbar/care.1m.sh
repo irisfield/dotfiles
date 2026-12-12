@@ -4,6 +4,8 @@
 # <swiftbar.hideRunInTerminal>true</swiftbar.hideRunInTerminal>
 # <swiftbar.hideLastUpdated>true</swiftbar.hideLastUpdated>
 # <swiftbar.hideDisablePlugin>true</swiftbar.hideDisablePlugin>
+# <swiftbar.hideAbout>true</swiftbar.hideAbout>
+# <swiftbar.hideSwiftBar>true</swiftbar.hideSwiftBar>
 #
 # Runs every minute (the 1m in the file name). Each warning fires once per
 # episode and resets when the condition clears:
