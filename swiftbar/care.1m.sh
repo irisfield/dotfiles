@@ -27,7 +27,7 @@ mkdir -p "${state%/*}"
 # --- readings
 read_battery() {
   /usr/sbin/ioreg -rn AppleSmartBattery -w0 | /usr/bin/awk -F' = ' '
-    /"(Temperature|CurrentCapacity|IsCharging|ExternalConnected|CycleCount|NominalChargeCapacity|DesignCapacity)" =/ {
+    /"(Temperature|CurrentCapacity|ExternalConnected|CycleCount|NominalChargeCapacity|DesignCapacity)" =/ {
       gsub(/[ "]/, "", $1); print $1, $2 }'
 }
 read_cpu() { /bin/ps -Aceo pcpu=,pid=,comm= | /usr/bin/awk -v min="$CPU" '$1 >= min'; }
@@ -40,7 +40,6 @@ while read -r key value; do
   case $key in
     Temperature) temp_raw=$value ;;
     CurrentCapacity) pct=$value ;;
-    IsCharging) charging=$value ;;
     ExternalConnected) plugged=$value ;;
     CycleCount) cycles=$value ;;
     NominalChargeCapacity) full=$value ;;
@@ -175,20 +174,10 @@ row() { # flag, symbol, label, value
 }
 header() { echo "$1 | size=11 color=#8e8e93"; }
 
-if [ "$pct" -ge 88 ]; then bat_icon=battery.100percent
-elif [ "$pct" -ge 63 ]; then bat_icon=battery.75percent
-elif [ "$pct" -ge 38 ]; then bat_icon=battery.50percent
-elif [ "$pct" -ge 13 ]; then bat_icon=battery.25percent
-else bat_icon=battery.0percent; fi
-if [ "$plugged" = "Yes" ] && [ "$charging" = "Yes" ]; then status="Charging"; bat_icon=battery.100percent.bolt
-elif [ "$plugged" = "Yes" ]; then status="Held at limit"
-else status="On battery"; fi
-full_flag=$full_warned
 
 echo "---"
 header "Battery"
 row "$hot" thermometer.medium "Temperature" "$temp °C"
-row "$full_flag" "$bat_icon" "$status" "$pct%"
 row 0 arrow.triangle.2.circlepath "Cycles" "$cycles"
 row 0 heart "Health" "$health%"
 echo "---"
