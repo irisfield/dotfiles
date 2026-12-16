@@ -1,7 +1,8 @@
 #!/bin/sh
 # Started at login by ~/Library/LaunchAgents/local.dev-env.plist.
 # Apps opened from the Dock do not read zshenv. This gives Android Studio, its
-# emulator and Gradle the same out-of-$HOME locations as the shell.
+# emulator, Gradle and npm the same out-of-$HOME locations as the shell.
 /bin/launchctl setenv ANDROID_USER_HOME "$HOME/.local/share/android"
 /bin/launchctl setenv ANDROID_AVD_HOME "$HOME/.local/share/android/avd"
+/bin/launchctl setenv NPM_CONFIG_CACHE "$HOME/.cache/npm"
 exec /bin/launchctl setenv GRADLE_USER_HOME "$HOME/.local/share/gradle"

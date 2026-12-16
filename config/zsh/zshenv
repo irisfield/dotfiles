@@ -45,6 +45,7 @@ export CALCHISTFILE="$XDG_STATE_HOME/calc/history"
 export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME/claude"
 export PYTHON_HISTORY="$XDG_STATE_HOME/python/history" # python 3.13+
 export NODE_REPL_HISTORY="$XDG_STATE_HOME/node/repl_history"
+export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm" # also set by launchd/dev-env
 export PYTHONDONTWRITEBYTECODE=1 # no __pycache__ directories
 
 # Android and Gradle, out of $HOME (default ~/.android and ~/.gradle). Apps opened

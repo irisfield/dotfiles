@@ -5,4 +5,16 @@
 sock="$HOME/.ssh/bitwarden-agent.sock"
 /bin/launchctl setenv BITWARDEN_SSH_AUTH_SOCK "$sock"
 /bin/launchctl setenv SSH_AUTH_SOCK "$sock"
+
+# After a macOS update, macOS reopens Bitwarden before this runs, without the
+# socket path, so it listens on ~/.bitwarden-ssh-agent.sock. Quit that copy
+# (waiting up to 10 s for it to exit) so the one started below gets the path.
+if /usr/bin/pgrep -qf 'Bitwarden.app/Contents/MacOS/Bitwarden( |$)'; then
+  /usr/bin/osascript -e 'quit app "Bitwarden"' >/dev/null 2>&1
+  i=0
+  while /usr/bin/pgrep -qf 'Bitwarden.app/Contents/MacOS/Bitwarden( |$)' && [ $i -lt 20 ]; do
+    sleep 0.5; i=$((i + 1))
+  done
+  /bin/rm -f "$HOME/.bitwarden-ssh-agent.sock"
+fi
 exec /usr/bin/open -g -a Bitwarden --args --autostart
