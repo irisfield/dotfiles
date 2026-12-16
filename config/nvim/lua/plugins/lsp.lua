@@ -11,7 +11,7 @@ return {
       "neovim/nvim-lspconfig",
     },
     opts = {
-      ensure_installed = { "lua_ls" } -- bashls needs node,
+      ensure_installed = { "lua_ls", "kotlin_lsp" } -- bashls needs node,
     },
     config = function(_, opts)
       vim.api.nvim_create_autocmd("LspAttach", {
@@ -31,6 +31,8 @@ return {
         end,
       })
       require("mason-lspconfig").setup(opts)
+      -- Swift: sourcekit-lsp ships with Xcode and the Command Line Tools, not mason
+      vim.lsp.enable("sourcekit")
     end,
   },
   {

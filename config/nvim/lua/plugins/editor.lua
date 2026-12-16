@@ -6,7 +6,11 @@ return {
     lazy = false, -- does not support lazy-loading
     build = ":TSUpdate",
     config = function()
-      local parsers = { "bash", "lua", "python", "rust", "markdown", "markdown_inline", "toml", "yaml", "json" }
+      local parsers = { "bash", "lua", "python", "rust", "markdown", "markdown_inline", "toml", "yaml", "json",
+        "swift", "kotlin" }
+      -- the swift parser is generated from its grammar: use tree-sitter's built-in
+      -- JavaScript runtime instead of node
+      vim.env.TREE_SITTER_JS_RUNTIME = "native"
       if vim.fn.executable("tree-sitter") == 1 then
         require("nvim-treesitter").install(parsers)
       else

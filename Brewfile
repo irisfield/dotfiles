@@ -19,6 +19,10 @@ brew "mpv"
 brew "yt-dlp"
 brew "ffmpeg"          # yt-dlp merging and embedding
 
+# development
+brew "gh"              # GitHub CLI
+cask "android-studio"  # Android SDK, emulator and its own JDK (see launchd/dev-env)
+
 # system
 brew "htop"
 brew "syncthing"

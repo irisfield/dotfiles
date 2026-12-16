@@ -47,6 +47,14 @@ export PYTHON_HISTORY="$XDG_STATE_HOME/python/history" # python 3.13+
 export NODE_REPL_HISTORY="$XDG_STATE_HOME/node/repl_history"
 export PYTHONDONTWRITEBYTECODE=1 # no __pycache__ directories
 
+# Android and Gradle, out of $HOME (default ~/.android and ~/.gradle). Apps opened
+# from the Dock do not read this file: launchd/dev-env sets the same ones for them.
+# adb reads only HOME, so ~/.android/adbkey (its device pairing key) stays.
+export ANDROID_USER_HOME="$XDG_DATA_HOME/android"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd" # the emulator command does not derive it
+export GRADLE_USER_HOME="$XDG_DATA_HOME/gradle"
+export ANDROID_HOME="$HOME/Library/Android/sdk" # Android Studio's default SDK location
+
 # colored BSD ls
 export CLICOLOR=1
 

@@ -40,7 +40,8 @@ macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.confi
    ```
 
 5. Install the login items: Caps Lock to Esc, Ghostty in the background for its
-   global Cmd+Enter, and the Bitwarden SSH agent socket in `~/.ssh`. First turn
+   global Cmd+Enter, the Bitwarden SSH agent socket in `~/.ssh`, and the Android
+   and Gradle folders under `~/.local/share` for apps opened from the Dock. First turn
    off "Start automatically on login" in Bitwarden, or it starts before the
    socket path is set:
 
@@ -76,5 +77,9 @@ macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.confi
    ~/dotfiles/macos-defaults
    ```
 
-10. Optional: the liatris-reality Firefox profile. Setup steps are at the top of
+10. Android: open Android Studio once and let its setup wizard install the SDK
+    (into `~/Library/Android/sdk`), then create an emulator in Device Manager.
+    Do this after step 5, or it creates `~/.android` and `~/.gradle`.
+
+11. Optional: the liatris-reality Firefox profile. Setup steps are at the top of
    `firefox/liatris-reality/user.js`.
