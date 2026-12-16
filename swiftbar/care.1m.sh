@@ -25,10 +25,24 @@ state="$HOME/.local/state/swiftbar-care"
 mkdir -p "${state%/*}"
 
 # --- readings
-read_battery() {
-  /usr/sbin/ioreg -rn AppleSmartBattery -w0 | /usr/bin/awk -F' = ' '
-    /"(Temperature|CurrentCapacity|ExternalConnected|CycleCount|NominalChargeCapacity|DesignCapacity)" =/ {
-      gsub(/[ "]/, "", $1); print $1, $2 }'
+read_battery() { # reads the plist form of ioreg, since its text layout changes between macOS versions
+  local sb pack
+  sb=$(/usr/sbin/ioreg -a -rn AppleSmartBattery -d1)
+  pack=$(/usr/sbin/ioreg -a -rn AppleSmartBatteryPack -d1) # macOS 27+: temperature lives on the pack
+  # first "object:key.path" ...: the first of these paths that has a value
+  first() {
+    local p obj v
+    for p in "$@"; do
+      obj=${p%%:*}
+      v=$(printf '%s' "${!obj}" | /usr/bin/plutil -extract "0.${p#*:}" raw -o - - 2>/dev/null) && [ -n "$v" ] && { echo "$v"; return; }
+    done
+  }
+  echo "Temperature $(first sb:Temperature pack:BatteryData.Temperature)"
+  echo "CurrentCapacity $(first sb:CurrentCapacity)"
+  echo "ExternalConnected $(first sb:ExternalConnected)"   # true or false
+  echo "CycleCount $(first sb:CycleCount)"
+  echo "NominalChargeCapacity $(first sb:NominalChargeCapacity sb:BatteryData.NominalChargeCapacity)"
+  echo "DesignCapacity $(first sb:DesignCapacity sb:BatteryData.DesignCapacity)"
 }
 read_cpu() { /bin/ps -Aceo pcpu=,pid=,comm= | /usr/bin/awk -v min="$CPU" '$1 >= min'; }
 read_writes() { # bytes written to the internal SSD since boot
@@ -46,6 +60,14 @@ while read -r key value; do
     DesignCapacity) design=$value ;;
   esac
 done < <(read_battery)
+# a macOS update can move these values again: say so instead of showing 0°
+if [ -z "$temp_raw" ] || [ -z "$pct" ] || [ -z "$plugged" ] || [ -z "$full" ] || [ -z "$design" ]; then
+  echo "– | sfimage=thermometer.medium"
+  echo "---"
+  echo "Cannot read battery data | color=#8e8e93"
+  echo "macOS may have moved it. The script needs updating. | size=11 color=#8e8e93"
+  exit 0
+fi
 temp=$(/usr/bin/awk -v t="$temp_raw" 'BEGIN { printf "%.1f", t / 100 }')
 t10=$((temp_raw / 10))   # tenths of a degree, for threshold checks
 health=$(/usr/bin/awk -v f="$full" -v d="$design" 'BEGIN { printf "%.0f", f / d * 100 }')
@@ -84,13 +106,13 @@ fi
 [ "$t10" -lt $((COOL * 10)) ] && { heat_warned=0; alert_warned=0; }
 
 # --- charge level
-if [ "$plugged" = "No" ] && [ "$pct" -le "$LOW" ] && [ "$low_warned" -eq 0 ]; then
+if [ "$plugged" = "false" ] && [ "$pct" -le "$LOW" ] && [ "$low_warned" -eq 0 ]; then
   notify "Battery Low" "$pct% remaining" "Deep discharges add wear. Plug in soon."
   low_warned=1
 fi
-[ "$plugged" = "Yes" ] && low_warned=0
+[ "$plugged" = "true" ] && low_warned=0
 
-if [ "$plugged" = "Yes" ] && [ "$pct" -ge 99 ]; then
+if [ "$plugged" = "true" ] && [ "$pct" -ge 99 ]; then
   [ "$full_since" -eq 0 ] && full_since=$now
   if [ "$full_warned" -eq 0 ] && [ $((now - full_since)) -ge $((FULL_HOURS * 3600)) ]; then
     notify "Charge Limit Not Holding" "100% for $FULL_HOURS h" "Staying full ages the battery. Check Battery settings."
