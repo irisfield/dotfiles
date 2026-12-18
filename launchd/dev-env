@@ -1,8 +1,13 @@
 #!/bin/sh
 # Started at login by ~/Library/LaunchAgents/local.dev-env.plist.
-# Apps opened from the Dock do not read zshenv. This gives Android Studio, its
-# emulator, Gradle and npm the same out-of-$HOME locations as the shell.
+# Apps opened from the Dock do not read zshenv. This gives them, and the tools
+# and MCP servers they start, the same settings as the shell: Android, Gradle and
+# npm folders out of $HOME, Java for Gradle and Maestro, and Maestro's opt-outs.
 /bin/launchctl setenv ANDROID_USER_HOME "$HOME/.local/share/android"
 /bin/launchctl setenv ANDROID_AVD_HOME "$HOME/.local/share/android/avd"
 /bin/launchctl setenv NPM_CONFIG_CACHE "$HOME/.cache/npm"
+/bin/launchctl setenv JAVA_HOME "/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+/bin/launchctl setenv MAESTRO_CLI_NO_ANALYTICS 1
+/bin/launchctl setenv MAESTRO_DISABLE_UPDATE_CHECK 1
+/bin/launchctl setenv MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED 1
 exec /bin/launchctl setenv GRADLE_USER_HOME "$HOME/.local/share/gradle"

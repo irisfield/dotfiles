@@ -22,6 +22,8 @@ brew "ffmpeg"          # yt-dlp merging and embedding
 # development
 brew "gh"              # GitHub CLI
 brew "xcode-build-server" # lets sourcekit-lsp (nvim) read .xcodeproj projects
+tap "mobile-dev-inc/tap"     # trust once: brew trust --formula mobile-dev-inc/tap/maestro
+brew "mobile-dev-inc/tap/maestro" # UI flows on the iOS simulator and Android emulator
 cask "android-studio"  # Android SDK, emulator and its own JDK (see launchd/dev-env)
 
 # system

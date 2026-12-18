@@ -55,6 +55,15 @@ export ANDROID_USER_HOME="$XDG_DATA_HOME/android"
 export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd" # the emulator command does not derive it
 export GRADLE_USER_HOME="$XDG_DATA_HOME/gradle"
 export ANDROID_HOME="$HOME/Library/Android/sdk" # Android Studio's default SDK location
+# Java for Gradle and Maestro on the command line: Android Studio's bundled JDK,
+# the one the Android build tools are tested with. launchd/dev-env sets it for Dock apps.
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+
+# Maestro (simulator UI flows): no usage analytics, no update check (Homebrew
+# updates it), no promotional notices. launchd/dev-env sets these for Dock apps.
+export MAESTRO_CLI_NO_ANALYTICS=1
+export MAESTRO_DISABLE_UPDATE_CHECK=1
+export MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=1
 
 # colored BSD ls
 export CLICOLOR=1
