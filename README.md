@@ -81,5 +81,21 @@ macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.confi
     (into `~/Library/Android/sdk`), then create an emulator in Device Manager.
     Do this after step 5, or it creates `~/.android` and `~/.gradle`.
 
-11. Optional: the liatris-reality Firefox profile. Setup steps are at the top of
+11. Xcode: download it from developer.apple.com, move it to `/Applications`, then:
+
+    ```sh
+    sudo xcode-select -s /Applications/Xcode.app
+    sudo xcodebuild -license accept
+    xcodebuild -runFirstLaunch
+    xcodebuild -downloadPlatform iOS   # iOS simulator
+    ```
+
+    For Neovim to understand an Xcode project (not needed for Swift packages),
+    run this once in the project folder, then build it once in Xcode:
+
+    ```sh
+    xcode-build-server config -project App.xcodeproj -scheme App
+    ```
+
+12. Optional: the liatris-reality Firefox profile. Setup steps are at the top of
    `firefox/liatris-reality/user.js`.

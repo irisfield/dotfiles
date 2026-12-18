@@ -21,6 +21,7 @@ brew "ffmpeg"          # yt-dlp merging and embedding
 
 # development
 brew "gh"              # GitHub CLI
+brew "xcode-build-server" # lets sourcekit-lsp (nvim) read .xcodeproj projects
 cask "android-studio"  # Android SDK, emulator and its own JDK (see launchd/dev-env)
 
 # system
