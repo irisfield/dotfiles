@@ -67,6 +67,11 @@ and `~/.ssh/config`.
 
 7. Allow Ghostty in System Settings > Privacy & Security > Accessibility, for
    its global Cmd+Enter.
+   If Ghostty is not in the list, drag `/Applications/Ghostty.app` into it.
+   To reset the permission, switch it off and on. Do not remove it with "−":
+   the shortcut then stops working until Ghostty is added again.
+   Test from another app such as Finder, because inside Ghostty the shortcut
+   works even without the permission.
 
 8. Open SwiftBar and choose `~/dotfiles/swiftbar` as its plugin folder. In its
    settings, turn on launch at login. In System Settings > Battery, set the
