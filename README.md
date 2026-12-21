@@ -1,13 +1,14 @@
 # dotfiles
 
-macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.config`.
+macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.config`
+and `~/.ssh/config`.
 
 | Path | What it is |
 |---|---|
 | `config/` | One folder per program, each symlinked to `~/.config/<name>` |
 | `launchd/` | Login items: a script and the plist that runs it at login |
 | `firefox/` | Firefox profile settings (`user.js`), linked into a Firefox profile folder |
-| `ssh/` | Scripts that `~/.ssh/config` runs |
+| `ssh/` | `config`, symlinked to `~/.ssh/config`, and the script it runs |
 | `swiftbar/` | Menu bar plugin: battery temperature, with warnings about what wears the battery and SSD |
 | `macos-defaults` | One-time macOS settings |
 | `Brewfile` | Every package the configs expect |
@@ -54,15 +55,15 @@ macOS configuration. Nothing lives in `$HOME` except the symlinks into `~/.confi
 
    The plists contain `/Users/irisfield`: launchd does not expand `~` or `$HOME`.
 
-6. Point ssh at the Bitwarden agent in `~/.ssh/config`, and close Bitwarden's
-   window again once a key request is approved (`ssh/close-bitwarden`):
+6. Link the ssh config. It points ssh at the Bitwarden agent, and closes
+   Bitwarden's window again once a key request is approved (`ssh/close-bitwarden`):
 
-   ```sshconfig
-   Host *
-     IdentityAgent ~/.ssh/bitwarden-agent.sock
-     PermitLocalCommand yes
-     LocalCommand ~/dotfiles/ssh/close-bitwarden >/dev/null 2>&1 &
+   ```sh
+   mkdir -p -m 700 ~/.ssh
+   ln -s ~/dotfiles/ssh/config ~/.ssh/config
    ```
+
+   Private hosts go in `~/.ssh/config.local`, which is not in this repo. Restore it by hand.
 
 7. Allow Ghostty in System Settings > Privacy & Security > Accessibility, for
    its global Cmd+Enter.

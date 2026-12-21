@@ -1,0 +1,8 @@
+# private hosts, kept out of this public repo
+Include ~/.ssh/config.local
+
+Host *
+  IdentityAgent ~/.ssh/bitwarden-agent.sock
+  PermitLocalCommand yes
+  # close Bitwarden's window after a key approval
+  LocalCommand ~/dotfiles/ssh/close-bitwarden >/dev/null 2>&1 &
